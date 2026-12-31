@@ -1,6 +1,6 @@
 import type { Canal, Tarefa } from './portas.ts'
 
-type Linha = { tarefa: Tarefa; tentativas: number; liberaEm: number; estado: 'pendente' | 'entregue' | 'morta'; erro?: string }
+export type Linha = { tarefa: Tarefa; tentativas: number; liberaEm: number; estado: 'pendente' | 'entregue' | 'morta'; erro?: string }
 
 /**
  * Fila de saída: a decisão e o envio são separados, então uma queda do canal não perde a resposta.
@@ -35,6 +35,16 @@ export class Fila {
         travados.add(contato)
       }
     }
+  }
+
+  /** Alguém olhou e resolveu a causa: a tarefa parada volta para a fila. */
+  reabrir(chave: string): void {
+    const l = this.#linhas.get(chave)
+    if (l?.estado === 'morta') Object.assign(l, { estado: 'pendente', tentativas: 0, liberaEm: 0 })
+  }
+
+  get linhas(): readonly Readonly<Linha>[] {
+    return [...this.#linhas.values()]
   }
 
   em(estado: Linha['estado']): Tarefa[] {
