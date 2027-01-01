@@ -4,9 +4,9 @@ Agente de conversa que marca, remarca e cancela horários. O modelo de linguagem
 
 **[Abrir e conversar](https://raphaelanaximenes.github.io/#agente)**
 
-![Painel com a conversa, o caminho da mensagem e a agenda](docs/painel.png)
+![Painel com a conversa à esquerda e um tubo de vidro que leva a mensagem em volta da agenda e de volta](docs/painel.png)
 
-É um exemplo de estudo, com dados fictícios e um canal simulado. No painel, dá para derrubar o canal ou o modelo, repetir uma mensagem e fazer o modelo inventar um horário. O código por trás é o mesmo do terminal e dos testes.
+É um exemplo de estudo, com dados fictícios e um canal simulado. No painel, a mensagem é uma gota que percorre o circuito, e dá para cortar a entrega, derrubar o modelo, repetir uma mensagem e fazer o modelo inventar um horário. O desenho só mostra o que aconteceu no agente e na fila. O código por trás é o mesmo do terminal e dos testes.
 
 ## O que ele trata
 
@@ -37,6 +37,7 @@ No painel, quem interpreta é um conjunto de palavras-chave, sem custo. O adapta
 - [`src/aplicacao/agente.ts`](src/aplicacao/agente.ts): a conversa e as decisões.
 - [`src/aplicacao/fila.ts`](src/aplicacao/fila.ts): envio com novas tentativas.
 - [`painel/src/simulacao.ts`](painel/src/simulacao.ts): liga o agente ao painel e provoca as falhas.
+- [`painel/src/corrente.ts`](painel/src/corrente.ts) e [`painel/src/vidro.ts`](painel/src/vidro.ts): a física da gota e o desenho em WebGL. Sem WebGL, [`painel/src/reserva.ts`](painel/src/reserva.ts) desenha em SVG.
 - [`src/infra/interprete-llm.ts`](src/infra/interprete-llm.ts): modelo de linguagem, com a saída conferida.
 
 ## Limites
